@@ -8,51 +8,74 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 :root {
-  --ink:#2a1f0e; --parchment:#f5edd8; --parchment2:#ede0c4;
+  --ink:#2a1f0e; --parch:#f5edd8; --parch2:#ede0c4;
   --brown:#7a4a18; --rule:#c8a060; --grey:#888070;
-  --P:#4C994C; --I:#388BD2; --E:#c8942a; --B:#b06040; --S:#9060a0; --O:#c84a3a; 
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html,body{height:100%;margin:0;padding:0;}body{font-family:Georgia,'Times New Roman',serif;background:var(--ink);display:flex;flex-direction:column;height:100vh;overflow:hidden;}
-#header{background:var(--ink);padding:10px 20px;border-bottom:2px solid var(--rule);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
-#header h1{font-size:15px;color:var(--parchment);letter-spacing:0.05em;font-weight:normal;}
-#region-btns{display:flex;gap:6px;flex-wrap:wrap;}
-.rbtn{padding:5px 12px;border:1px solid;border-radius:3px;font-family:Georgia,serif;font-size:11px;cursor:pointer;letter-spacing:0.05em;background:transparent;transition:all 0.2s;}
-.rbtn.P{color:var(--P);border-color:var(--P);} .rbtn.P:hover,.rbtn.P.active{background:var(--P);color:#fff;}
-.rbtn.I{color:var(--I);border-color:var(--I);} .rbtn.I:hover,.rbtn.I.active{background:var(--I);color:#fff;}
-.rbtn.E{color:var(--E);border-color:var(--E);} .rbtn.E:hover,.rbtn.E.active{background:var(--E);color:#fff;}
-.rbtn.all{color:var(--parchment2);border-color:var(--rule);} .rbtn.all:hover,.rbtn.all.active{background:var(--rule);color:var(--ink);}
-#main{display:flex;flex:1;overflow:hidden;}
-#map{flex:1;}
-#panel{width:300px;flex-shrink:0;background:#1e1610;border-left:1px solid #3a2e1a;overflow-y:auto;display:flex;flex-direction:column;}
-#panel-filter{padding:10px 14px;border-bottom:1px solid #3a2e1a;flex-shrink:0;}
-#panel-filter input{width:100%;background:#2a2018;border:1px solid #4a3a20;border-radius:3px;padding:6px 10px;color:var(--parchment2);font-family:Georgia,serif;font-size:12px;outline:none;}
-#panel-filter input::placeholder{color:#6a5a40;}
-#panel-list{flex:1;overflow-y:auto;padding:8px 0;}
-.region-group{margin-bottom:4px;}
-.rg-header{padding:6px 14px 4px;font-family:Georgia,serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--rule);border-bottom:1px solid #3a2e1a;display:flex;align-items:center;gap:6px;}
-.rg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.loc-item{display:flex;gap:8px;padding:7px 14px;cursor:pointer;transition:background 0.15s;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.04);}
-.loc-item:hover{background:rgba(200,160,60,0.08);}
-.loc-item.active{background:rgba(200,160,60,0.15);}
-.loc-badge{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:bold;color:#fff;border:1.5px solid rgba(255,255,255,0.3);margin-top:1px;}
-.loc-info{flex:1;}
-.loc-name{font-size:12px;color:#e8d8b8;font-weight:bold;line-height:1.3;}
-.loc-sub{font-size:10.5px;color:#8a7a5a;line-height:1.4;margin-top:2px;}
-.loc-gm{font-size:10px;color:#6a9ad4;text-decoration:none;display:inline-block;margin-top:3px;border:none;}
-.loc-gm:hover{color:#aad4ff;}
-/* Leaflet overrides */
-.leaflet-control-attribution{font-size:9px!important;background:rgba(26,20,10,0.8)!important;color:#a89060!important;}
-.leaflet-control-attribution a{color:#c8a060!important;}
-.leaflet-control-zoom a{background:#2a2018!important;color:#d4c4a8!important;border-color:#5a4a30!important;}
-.custom-popup .leaflet-popup-content-wrapper{background:#2a2018;border:1px solid #5a4a30;border-radius:5px;color:#f0e8d8;box-shadow:0 4px 20px rgba(0,0,0,0.7);max-width:260px;}
-.custom-popup .leaflet-popup-tip{background:#2a2018;}
-.custom-popup .leaflet-popup-content{margin:10px 14px;font-size:12px;line-height:1.6;}
-.custom-popup .leaflet-popup-content b{color:#d4a850;font-size:12px;display:block;margin-bottom:3px;}
-.custom-popup .leaflet-popup-close-button{color:#a89070!important;}
+html,body { height:100%; margin:0; padding:0; overflow:hidden; }
+body { font-family:Georgia,'Times New Roman',serif; background:var(--ink); display:flex; flex-direction:column; }
+#header {
+  background:var(--ink); padding:10px 16px; border-bottom:2px solid var(--rule);
+  flex-shrink:0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+}
+#header h1 { font-size:14px; color:var(--parch); letter-spacing:0.05em; font-weight:normal; }
+#region-btns { display:flex; gap:5px; flex-wrap:wrap; }
+.rbtn {
+  padding:4px 11px; border:1px solid; border-radius:3px;
+  font-family:Georgia,serif; font-size:11px; cursor:pointer; letter-spacing:0.04em; background:transparent; transition:all 0.2s;
+}
+.rbtn.all  { color:var(--parch2); border-color:var(--rule); }
+.rbtn.all:hover,.rbtn.all.active { background:var(--rule); color:var(--ink); }
+.rbtn.P  { color:#4C994C; border-color:#4C994C; } .rbtn.P:hover,.rbtn.P.active  { background:#4C994C; color:#fff; }
+.rbtn.I  { color:#388BD2; border-color:#388BD2; } .rbtn.I:hover,.rbtn.I.active  { background:#388BD2; color:#fff; }
+.rbtn.E  { color:#c8942a; border-color:#c8942a; } .rbtn.E:hover,.rbtn.E.active  { background:#c8942a; color:#fff; }
+#main { display:flex; flex:1; min-height:0; }
+#map { flex:1; }
+#panel { width:295px; flex-shrink:0; background:#1a1208; border-left:1px solid #3a2e1a; display:flex; flex-direction:column; min-height:0; }
+#search-wrap { padding:9px 12px; border-bottom:1px solid #3a2e1a; flex-shrink:0; }
+#search-wrap input {
+  width:100%; background:#2a2018; border:1px solid #4a3a20; border-radius:3px;
+  padding:5px 9px; color:var(--parch2); font-family:Georgia,serif; font-size:12px; outline:none;
+}
+#search-wrap input::placeholder { color:#6a5a40; }
+#panel-list { flex:1; overflow-y:auto; padding:4px 0; }
+.rg-header {
+  padding:5px 12px 3px; font-family:Georgia,serif; font-size:10px;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--rule);
+  border-bottom:1px solid #3a2e1a; display:flex; align-items:center; gap:6px;
+  position:sticky; top:0; background:#1a1208; z-index:1;
+}
+.rg-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.loc-item {
+  display:flex; gap:8px; padding:6px 12px; cursor:pointer;
+  transition:background 0.15s; align-items:flex-start;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.loc-item:hover { background:rgba(200,160,60,0.07); }
+.loc-item.active { background:rgba(200,160,60,0.14); }
+.loc-badge {
+  width:26px; height:26px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:bold; color:#fff;
+  border:1.5px solid rgba(255,255,255,0.3); margin-top:1px;
+}
+.loc-info { flex:1; }
+.loc-name { font-size:11.5px; color:#e8d8b8; font-weight:bold; line-height:1.3; }
+.loc-sub { font-size:10px; color:#8a7a5a; line-height:1.4; margin-top:2px; }
+.loc-gm { font-size:10px; color:#6a9ad4; text-decoration:none; display:inline-block; margin-top:3px; }
+.loc-gm:hover { color:#aad4ff; }
+/* Leaflet */
+.leaflet-control-attribution { font-size:9px!important; background:rgba(20,14,6,0.8)!important; color:#a89060!important; }
+.leaflet-control-attribution a { color:#c8a060!important; }
+.leaflet-control-zoom a { background:#2a2018!important; color:#d4c4a8!important; border-color:#5a4a30!important; }
+.lp .leaflet-popup-content-wrapper { background:#2a2018; border:1px solid #5a4a30; border-radius:5px; color:#f0e8d8; box-shadow:0 4px 20px rgba(0,0,0,0.7); max-width:250px; }
+.lp .leaflet-popup-tip { background:#2a2018; }
+.lp .leaflet-popup-content { margin:9px 13px; font-size:11.5px; line-height:1.6; }
+.lp .leaflet-popup-content b { color:#d4a850; font-size:12px; display:block; margin-bottom:2px; }
+.lp .leaflet-popup-close-button { color:#a89070!important; }
 </style>
 </head>
 <body>
+
 <div id="header">
   <h1>Ferguson &amp; MacKay Family — All Locations</h1>
   <div id="region-btns">
@@ -62,255 +85,246 @@ html,body{height:100%;margin:0;padding:0;}body{font-family:Georgia,'Times New Ro
     <button class="rbtn E" onclick="flyTo('E')">Edinburgh</button>
   </div>
 </div>
+
 <div id="main">
   <div id="map"></div>
   <div id="panel">
-    <div id="panel-filter"><input type="text" id="search" placeholder="Search locations..." oninput="filterPanel()"></div>
+    <div id="search-wrap">
+      <input id="search" type="text" placeholder="Search locations..." oninput="buildPanel(this.value)">
+    </div>
     <div id="panel-list"></div>
   </div>
 </div>
 
 <script>
-const C = {P:'#4C994C',I:'#388BD2',E:'#c8942a',B:'#b06040',S:'#9060a0',O:'#c84a3a',W:'#2a8a7a'};
+var COL = {P:'#4C994C',I:'#388BD2',E:'#c8942a',B:'#b06040',S:'#9060a0',O:'#c84a3a'};
 
-const LOCATIONS = [
+var LOCS = [
   // PERTHSHIRE
-  {id:'P1',r:'P',name:'Blair Atholl',sub:'Origins of Seaton & Moon families · Alexander Seaton born c.1792 · Margaret Moon born 12 Dec 1797, christened here · parents Donald Moon & Cicel Setton (same family as Seaton)',lat:56.766,lon:-3.854,gm:'https://www.google.com/maps?q=56.766,-3.854'},
+  {id:'P1',r:'P',name:'Blair Atholl',sub:'Origins of Seaton & Moon families · Alexander Seaton born c.1792 · Margaret Moon born 12 Dec 1797 · her mother Cicel Setton was same family as Seaton',lat:56.766,lon:-3.854,gm:'https://www.google.com/maps?q=56.766,-3.854'},
   {id:'P2',r:'P',name:'Moulin',sub:'Donald Seaton born 11 Feb 1820, christened 18 Feb · village 1km north of Pitlochry · Moulin Church (c.1613) still stands',lat:56.7131,lon:-3.7266,gm:'https://www.google.com/maps?q=56.7131,-3.7266'},
-  {id:'P3',r:'P',name:'Logierait',sub:'Alexander Seaton (Donald\'s father) · 1871 census age 66, Labourer · wife Catherine born Moulin · died here · confluence of Tay and Tummel',lat:56.6475,lon:-3.682,gm:'https://www.google.com/maps?q=56.6475,-3.682'},
-  {id:'P4',r:'P',name:'Fiermore Farm, Dull Parish',sub:'Robertson family farm · Louisa Elisabeth Robertson here 1841 census, age 20 · Margaret Seaton (age 4) here as grandchild 1851 census',lat:56.7452,lon:-3.8537,gm:'https://maps.app.goo.gl/vF9LBHp3NjgWfCei9'},
-  {id:'P5',r:'P',name:'Dull',sub:'Donald Seaton & Louisa Robertson marriage proclamation · 16 July 1843 · Louisa\'s home parish · St Adamnan\'s Church graveyard still intact',lat:56.619,lon:-3.9466,gm:'https://www.google.com/maps?q=56.619,-3.9466'},
-  {id:'P6',r:'P',name:'Balnaguard, Little Dunkeld',sub:'James Robertson (Louisa\'s father) · 1851 & 1861 census · age 72–82, Agricultural Labourer · family moved here from Fiermore by 1861',lat:56.6461,lon:-3.7195,gm:'https://www.google.com/maps?q=56.6461,-3.7195'},
-  {id:'P7',r:'P',name:'Perth',sub:'Donald & Louisa 1843–early 1860s · 47 Skinnergate · Low Street (1851, Canvas Porter) · 184 South Street (1854, Carter) · Margaret Seaton born here c.1846',lat:56.396,lon:-3.437,gm:'https://www.google.com/maps?q=56.396,-3.437'},
-  {id:'P8',r:'P',name:'Old Manse & Glebe of Rhynd',sub:'Donald Seaton\'s final home 1880–83 · Poultry Farmer · tenant of Earl of Wemyss · £45/yr · 7 windowed rooms · building still standing · John Ferguson (age ~9–11) lived here while Margaret worked in Edinburgh',lat:56.3534,lon:-3.3249,gm:'https://maps.app.goo.gl/5Sbd5xYvcXCYird56'},
-  {id:'P9',r:'P',name:'Elcho Castle',sub:'Seat of Earl of Wemyss – Donald\'s landlord · built c.1560 · earldom 1633 · ¾ mile from Old Manse · open to visitors (Historic Environment Scotland) · a very interesting castle to tour',lat:56.358,lon:-3.315,gm:'https://maps.app.goo.gl/LWtUw7CcC2gj9e7B6'},
+  {id:'P3',r:'P',name:'Logierait',sub:'Alexander Seaton (Donald\'s father) · 1871 census age 66, Labourer · wife Catherine · died here · confluence of Tay and Tummel',lat:56.6475,lon:-3.682,gm:'https://www.google.com/maps?q=56.6475,-3.682'},
+  {id:'P4',r:'P',name:'Fiermore Farm, Dull Parish',sub:'Robertson family farm · Louisa Elisabeth Robertson here 1841, age 20 · Margaret Seaton (age 4) here as grandchild 1851',lat:56.7452,lon:-3.8537,gm:'https://maps.app.goo.gl/vF9LBHp3NjgWfCei9'},
+  {id:'P5',r:'P',name:'Dull',sub:'Donald Seaton & Louisa Robertson marriage proclamation · 16 July 1843 · Louisa\'s home parish · St Adamnan\'s Church graveyard still intact',lat:56.61909,lon:-3.94689,gm:'https://www.google.com/maps?q=56.619,-3.9466'},
+  {id:'P6',r:'P',name:'Balnaguard, Little Dunkeld',sub:'James Robertson (Louisa\'s father) · 1851 & 1861 census · age 72-82, Agricultural Labourer · moved here from Fiermore by 1861',lat:56.6461,lon:-3.7195,gm:'https://www.google.com/maps?q=56.6461,-3.7195'},
+  {id:'P7',r:'P',name:'Perth',sub:'Donald & Louisa 1843-early 1860s · 47 Skinnergate · Low Street (1851, Canvas Porter) · 184 South Street (1854, Carter) · Margaret Seaton born here c.1846',lat:56.396,lon:-3.437,gm:'https://www.google.com/maps?q=56.396,-3.437'},
+  {id:'P8',r:'P',name:'Old Manse & Glebe of Rhynd',sub:'Donald Seaton\'s final home 1880-83 · Poultry Farmer · tenant of Earl of Wemyss · £45/yr · 7 windowed rooms · building still standing · John Ferguson (age ~9-11) lived here while Margaret worked in Edinburgh',lat:56.3534,lon:-3.3249,gm:'https://maps.app.goo.gl/5Sbd5xYvcXCYird56'},
+  {id:'P9',r:'P',name:'Elcho Castle',sub:'Seat of Earl of Wemyss - Donald\'s landlord · built c.1560 · earldom 1633 · 3/4 mile from Old Manse · open to visitors (Historic Environment Scotland)',lat:56.358,lon:-3.315,gm:'https://maps.app.goo.gl/LWtUw7CcC2gj9e7B6'},
+  // DEEPER PERTHSHIRE ANCESTRY
+  {id:'P10',r:'P',name:'Loinconlach, Glen Girnaig',sub:'Birthplace of Duncan Seatton (Gen 1) · born 11 May 1760 · parents Duncan Seatton & Margaret Robertson · family later moved to Ceannamoin · ruins still visible in glen',lat:56.7110,lon:-3.7710,gm:'https://www.google.com/maps?q=56.711,-3.771'},
+  {id:'P11',r:'P',name:'Ceannamoin, Blair Atholl',sub:'Family farm of Duncan & Girsael Seaton from ~1791 · Alexander Seaton born here 18 Nov 1792 · leased from James Robertson of Lude at £7/5s · Duncan died here ~1800; widow Girsael paid rent until she could no longer · Donald, our direct ancestor, was Alexander\'s only child with first wife Margaret Moon',lat:56.775,lon:-3.868,gm:'https://www.google.com/maps?q=56.775,-3.868'},
+  {id:'P12',r:'P',name:'Orchil-more, Blair Atholl area',sub:'Home of Alexander Seaton & second wife Catharine McLauchlan · married 24 Dec 1826 · nine children born here · Alexander listed as mason in 1841 census · family later at Logierait',lat:56.735,lon:-3.820,gm:'https://www.google.com/maps?q=56.735,-3.820'},
+  {id:'P13',r:'P',name:'Strathgroy',sub:'Home of Jean Robertson at time of her 1803 marriage to Duncan Setton (Easter Craggan) · Blair Atholl OPR 14 Nov 1803 · Duncan Setton in Easter Craggan & Jean Robertson in Strathgroy married · parents of Alexander Seaton (our Gen 3 ancestor)',lat:56.761803,lon:-3.811596,gm:'https://www.google.com/maps?q=56.761803,-3.811596'},
   // INVERNESS & BLACK ISLE
-  {id:'I1',r:'I',name:'Old Knockbain Church, Munlochy',sub:'Alexander MacMillan & Isabella Fraser married here · 27 Nov 1835 · Parish of Kilmuir Wester · built 1754 · now a roofless ruin',lat:57.547,lon:-4.263,gm:'https://www.google.com/maps?q=57.547,-4.263'},
-  {id:'I2',r:'I',name:'Culish, Knockbain',sub:'Home of Isabella Fraser · 1839 Kirk Session: "widow of Alex. McMillan who lately perished at sea" – declared destitute · daughters Ann & Mary raised here',lat:57.5176,lon:-4.2345,gm:'https://maps.app.goo.gl/3joxMDKPaAzYTEcB8'},
+  {id:'I1',r:'I',name:'Old Knockbain Church, Munlochy',sub:'Alexander MacMillan of Kilmuir & Isabella Fraser of Drumsmittal married here · 27 Nov 1835 · built 1754 · now a roofless ruin · possible alternative: St Mary\'s Chapel (57.52199, -4.21096) near the cemetery',lat:57.547,lon:-4.263,gm:'https://www.google.com/maps?q=57.547,-4.263'},
+  {id:'I2',r:'I',name:'Culish, Knockbain',sub:'Home of Isabella Fraser of Drumsmittal · 1839 Kirk Session: "widow of Alex. McMillan who lately perished at sea" - declared destitute · daughters Ann & Mary raised here · Drumsmittal is the specific village named in the marriage record',lat:57.5176,lon:-4.2345,gm:'https://maps.app.goo.gl/3joxMDKPaAzYTEcB8'},
   {id:'I3',r:'I',name:'Kilmuir Cemetery, North Kessock',sub:'Headstone of John MacKay (d.9 Dec 1899) & Mary MacMillan (d.16 Aug 1898) · located by Emily Lutz, great-granddaughter of Mary Ann',lat:57.5218,lon:-4.2109,gm:'https://maps.app.goo.gl/nrDBJ1Es4nc2Eicx6'},
-  {id:'I4',r:'I',name:'12 Waterloo Place, Inverness',sub:'Mary Ann MacKay born here · 14 July 1869, 8:45 AM · father John McKay Cross, Carter · mother Mary née MacMillan',lat:57.4775,lon:-4.226,gm:'https://maps.app.goo.gl/NxnrMiJHGim9HrTz5'},
+  {id:'I4',r:'I',name:'12 Waterloo Place, Inverness',sub:'Mary Ann MacKay born here · 14 July 1869, 8:45 AM · father John McKay Cross, Carter · mother Mary nee MacMillan',lat:57.4775,lon:-4.226,gm:'https://maps.app.goo.gl/NxnrMiJHGim9HrTz5'},
   {id:'I5',r:'I',name:'15 Petty Street, Inverness',sub:'MacKay family home · 1871 census · Mary Ann age 2 · sister Jessie 6 months',lat:57.481,lon:-4.2285,gm:'https://maps.app.goo.gl/NxnrMiJHGim9HrTz5'},
   {id:'I6',r:'I',name:'32 Grant Street, Inverness',sub:'MacKay family home · 1881 census · John MacKay (47, Carter), Mary (42) · Mary Ann age 11, with siblings Alexander, John, Elizabeth, Rebekah & James',lat:57.4848,lon:-4.2355,gm:'https://maps.app.goo.gl/gpjTKNbLKGiDUQir5'},
-  {id:'I7',r:'I',name:'2 Albert Place, Inverness',sub:'MacKay family home · 1891 census · John (Railway Carter), Mary · Isabella Fraser (widow, born Knockbain) probably living next door · Mary Ann already gone south',lat:57.4822,lon:-4.2218,gm:'https://www.google.com/maps?q=57.4822,-4.2218'},
-  {id:'B1',r:'B',name:'Briary Yards, Wilton, Hawick',sub:'Mary Ann MacKay · Tablemaid · 1891 census · working south from Inverness toward Edinburgh · met John Ferguson by 1896',lat:55.4453,lon:-2.7339,gm:'https://maps.app.goo.gl/wn7KceSukcxqU5RP7'},
-  // STIRLING
+  {id:'I7',r:'I',name:'2 Albert Place, Inverness',sub:'MacKay family home · 1891 census · John (Railway Carter), Mary · Isabella Fraser (widow, born Knockbain) probably living next door',lat:57.4822,lon:-4.2218,gm:'https://www.google.com/maps?q=57.4822,-4.2218'},
+  {id:'I8',r:'I',name:'Drumsmittal, Black Isle',sub:'Village of Isabella Fraser at time of 1835 marriage · marriage record: "Alexander MacMillan Kilmuir and Isabella Fraser Drumsmittal both in this parish" · small Black Isle settlement near Culish',lat:57.5150,lon:-4.2200,gm:'https://www.google.com/maps?q=57.515,-4.220'},
+  {id:'I9',r:'I',name:'St Mary\'s Chapel possibility',sub:'Possible location of Alexander MacMillan & Isabella Fraser marriage · some evidence this is Kilmuir Wester church site near the cemetery · coordinates 57.52199, -4.21096 · unconfirmed',lat:57.52199,lon:-4.21096,gm:'https://www.google.com/maps?q=57.52199,-4.21096'},
+  {id:'B1',r:'B',name:'Briary Yards, Wilton, Hawick',sub:'Mary Ann MacKay · Tablemaid · 1891 census · working south from the Highlands toward Edinburgh',lat:55.4453,lon:-2.7339,gm:'https://maps.app.goo.gl/wn7KceSukcxqU5RP7'},
   {id:'S1',r:'S',name:'Stirling',sub:'Birthplace of John Cross MacKay · born c.1835 · moved to Inverness by 1862 where he married Mary MacMillan',lat:56.1165,lon:-3.9369,gm:'https://www.google.com/maps?q=56.1165,-3.9369'},
   // EDINBURGH
-  {id:'E1',r:'E',name:'Carrubbers Close, Royal Mile',sub:'Donald Seaton family · 1861 census & 1865–66 Valuation Roll · Porter · £19/10 rent · narrow close off the High Street, still accessible today',lat:55.950633,lon:-3.187055,gm:'https://maps.app.goo.gl/RTFeSAn92ch6beRd8'},
-  {id:'E2',r:'E',name:'36 Grassmarket',sub:'Donald Seaton & second wife Jessie · 1871 census · Railway Porter · Margaret Seaton living here · John Seaton Ferguson born here 28 January 1872',lat:55.947554,lon:-3.196833,gm:'https://maps.app.goo.gl/aGc83nCGtUatwCms9'},
-  {id:'E3',r:'E',name:'5a Union Street',sub:'Margaret Seaton · 1881 census · live-in servant to Robert Collie, Dairyman · while her children John & Jessie stayed with grandfather Donald at Rhynd',lat:55.957781,lon:-3.185542,gm:'https://maps.app.goo.gl/naDmn5ebUZuQ1UGo8'},
-  {id:'E4',r:'E',name:'10 Dean Street',sub:'Marriage of James Thomas Ferguson & Margaret Seaton · 1 August 1884 · Church of Scotland · James a widower (Quarryman), Margaret a spinster (Domestic Servant), age 38',lat:55.958606,lon:-3.210571,gm:'https://maps.app.goo.gl/MrcEexw66qZVBDWY9'},
-  {id:'E5',r:'E',name:'36 Dean Street',sub:'Margaret Seaton\'s address at time of 1884 marriage · Ferguson family residence mid-1880s',lat:55.958183,lon:-3.211814,gm:'https://maps.app.goo.gl/x2fFJB5SmZAk8L6L6'},
+  {id:'E1',r:'E',name:'32 Carrubbers Close, Royal Mile',sub:'Donald & Louisa Seaton family · 1861 census (32 Carrubbers Close) & 1865-66 Valuation Roll · Porter · £19/10 rent · Louisa Robertson died here 4 November 1863 · narrow close off the High Street, still accessible today',lat:55.950633,lon:-3.187055,gm:'https://maps.app.goo.gl/RTFeSAn92ch6beRd8'},
+  {id:'E2',r:'E',name:'36 Grassmarket',sub:'John Seaton Ferguson born here 28 January 1872 (illegitimate, to Margaret Seaton) · Donald Seaton & second wife Jessie Wylie · 1871 census · Railway Porter · in the shadow of Edinburgh Castle',lat:55.947554,lon:-3.196833,lat:55.947554,lon:-3.196833,gm:'https://maps.app.goo.gl/aGc83nCGtUatwCms9'},
+  {id:'E3',r:'E',name:'5a Union Street',sub:'Margaret Seaton · 1881 census · live-in servant to Robert Collie, Dairyman · while her children John (age 9) & Jessie (age 11) stayed with grandfather Donald at Easter Rhynd House, Perthshire',lat:55.957781,lon:-3.185542,gm:'https://maps.app.goo.gl/naDmn5ebUZuQ1UGo8'},
+  {id:'E4',r:'E',name:'10 Dean Street',sub:'Dean Street area – purpose of this specific address unconfirmed; further research needed',lat:55.958606,lon:-3.210571,gm:'https://maps.app.goo.gl/MrcEexw66qZVBDWY9'},
+  {id:'E5',r:'E',name:'36 Dean Street',sub:'Marriage of James Thomas Ferguson & Margaret Seaton performed HERE · 1 August 1884 · Margaret\'s home address · officiant: Rev. Ranald Macpherson of St Luke\'s (served 1861-92) · witness: Christina Melville Seaton (Margaret\'s relative) · Ferguson family home mid-1880s',lat:55.958183,lon:-3.211814,gm:'https://maps.app.goo.gl/x2fFJB5SmZAk8L6L6'},
   {id:'E6',r:'E',name:'57 Dean Street',sub:'Ferguson family home · 1891 census · James Ferguson (Roadman), Margaret (wife) · John age 19, Butcher · steps from the Water of Leith walk',lat:55.957912,lon:-3.212905,gm:'https://maps.app.goo.gl/jQ4KwZdtHXydof8h7'},
-  {id:'E14',r:'E',name:'Water of Leith / St Bernard\'s Well',sub:'Historic mineral spring on the Water of Leith path · restored 1880s · the Ferguson family lived steps away on Dean Street · still one of Edinburgh\'s finest walks today',lat:55.955293,lon:-3.211395,gm:'https://maps.app.goo.gl/bbQVGZMmhhM3DTjd8'},
-  {id:'E7',r:'E',name:'4 Northcote Street',sub:'John Seaton Ferguson\'s address at time of marriage · 11 September 1896',lat:55.943271,lon:-3.22546,gm:'https://maps.app.goo.gl/BvMweSdR4wd39aMCA'},
-  {id:'E8',r:'E',name:'8 Northcote Street',sub:'Mary Ann MacKay\'s address · ceremony performed here · 11 September 1896 · officiant: Rev. David Christie of St Luke\'s · witnesses: John C. MacKay (Mary Ann\'s brother) & Mary Hunter',lat:55.943271,lon:-3.22546,gm:'https://maps.app.goo.gl/BvMweSdR4wd39aMCA'},
-  {id:'E9',r:'E',name:'3 Caledonian Crescent',sub:'Ferguson family 1901 census · still in Dalry, on the other side from Northcote Street (St George registration district) · Mary Ferguson born here 15 August 1903, 4:30 AM · ~300 yards from E8',lat:55.943588,lon:-3.216239,gm:'https://maps.app.goo.gl/QaYMXyKhyBYnTj3p6'},
-  {id:'E10',r:'E',name:'Warriston Cemetery',sub:'Believed burial site of Margaret Seaton Ferguson (d. c.1893) · not yet confirmed from records · beautiful Victorian cemetery',lat:55.969106,lon:-3.198143,gm:'https://maps.app.goo.gl/uc1XyRmWy7VpkDAB8'},
-  {id:'E11',r:'E',name:'St Luke\'s Church, Young Street',sub:'Mary Ferguson christened here · 1903 · Rev. David Christie officiated at John & Mary Ann\'s 1896 marriage at Northcote Street · he was their minister',lat:55.952852,lon:-3.205047,gm:'https://maps.app.goo.gl/Q8KjTuSpimhkX79E8'},
+  {id:'E7',r:'E',name:'4 Northcote Street',sub:'John Seaton Ferguson\'s address at time of marriage · 11 September 1896',lat:55.943400,lon:-3.225800,gm:'https://maps.app.goo.gl/BvMweSdR4wd39aMCA'},
+  {id:'E8',r:'E',name:'8 Northcote Street',sub:'Mary Ann MacKay\'s address · marriage ceremony performed here · 11 Sep 1896 · officiant: Rev. David Christie of St Luke\'s · witnesses: John C. MacKay (Mary Ann\'s brother) & Mary Hunter',lat:55.943271,lon:-3.225460,gm:'https://maps.app.goo.gl/BvMweSdR4wd39aMCA'},
+  {id:'E9',r:'E',name:'3 Caledonian Crescent',sub:'Mary Ferguson Harris born here 15 August 1903 at 4:30 AM – this is where it all leads · Ferguson family 1901 census · Dalry, St George district · ~300 yards from E8 where her parents married',lat:55.943588,lon:-3.216239,gm:'https://maps.app.goo.gl/QaYMXyKhyBYnTj3p6'},
+  {id:'E10',r:'E',name:'Warriston Cemetery',sub:'Believed burial site of Margaret Seaton Ferguson (d. c.1893) · not confirmed from records · beautiful Victorian cemetery',lat:55.969106,lon:-3.198143,gm:'https://maps.app.goo.gl/uc1XyRmWy7VpkDAB8'},
+  {id:'E11',r:'E',name:'St Luke\'s Church, Young Street',sub:'Mary Ferguson christened here · 1903 · Rev. David Christie was minister here and officiated at John & Mary Ann\'s 1896 marriage at Northcote Street',lat:55.952852,lon:-3.205047,gm:'https://maps.app.goo.gl/Q8KjTuSpimhkX79E8'},
   {id:'E12',r:'E',name:'2 Bedford Court',sub:'Ferguson family address · exact dates and occupants unconfirmed',lat:55.958059,lon:-3.213723,gm:'https://maps.app.goo.gl/APBPZSezyzHbapyz6'},
   {id:'E13',r:'E',name:'13 St Stephen Place',sub:'Possible address associated with Margaret Seaton · possible death location · unconfirmed',lat:55.958153,lon:-3.207182,gm:'https://maps.app.goo.gl/RM3nK78qZsAVouqa6'},
+  {id:'E14',r:'E',name:'Water of Leith / St Bernard\'s Well',sub:'Historic mineral spring on the Water of Leith path · restored 1880s · the Ferguson family lived steps away on Dean Street · one of Edinburgh\'s finest walks today',lat:55.955293,lon:-3.211395,gm:'https://maps.app.goo.gl/bbQVGZMmhhM3DTjd8'},
+  {id:'E15',r:'E',name:'38 Bernard\'s Court, Edinburgh',sub:'James Thomas Ferguson\'s address at time of his 1884 marriage to Margaret Seaton · widower (first wife Agnes Reid, d.1882, six children) · occupation: Quarryman · parents Archibald Ferguson (Horse Breaker, dec.) & Elizabeth Robinson (dec.)',lat:55.955200,lon:-3.211200,gm:'https://www.google.com/maps?q=55.9552,-3.2112'},
   // OGDEN
   {id:'O1',r:'O',name:'2112 Monroe Blvd, Ogden',sub:'Ferguson family home from ~1883 · Jane Seaton Macbeth (Donald\'s daughter) first here · John & Mary Ann from 1906 · Mary Ferguson Harris & Wilford from 1950 · address accessed via alleyway',lat:41.2230,lon:-111.9738,gm:'https://maps.app.goo.gl/cNs1eovjbMCL1YB79'},
-  {id:'O2',r:'O',name:'1468 Washington Blvd, Ogden',sub:'Ferguson family associated address · Ogden, Utah',lat:41.2210,lon:-111.9700,gm:'https://maps.app.goo.gl/6HP5DJiXxmwQsrrD8'},
+  {id:'O2',r:'O',name:'1468 Washington Blvd, Ogden',sub:'Ferguson family associated address · Ogden, Utah',lat:41.2210,lon:-111.9700,gm:'https://maps.app.goo.gl/6HP5DJiXxmwQsrrD8'}
 ];
 
-const REGION_LABELS = {
-  P:'Perthshire', I:'Inverness & Black Isle', E:'Edinburgh',
-  B:'Borders', S:'Stirling', O:'Ogden, Utah'
+var REGION_LABELS = {P:'Perthshire',I:'Inverness & Black Isle',B:'Borders',S:'Stirling',E:'Edinburgh',O:'Ogden, Utah'};
+var REGION_ORDER  = ['P','I','B','S','E','O'];
+var VIEWS = {
+  all: {center:[56.4,-3.8],  zoom:6},
+  P:   {center:[56.57,-3.65],zoom:10},
+  I:   {center:[57.510,-4.230],zoom:12},
+  E:   {center:[55.952,-3.207],zoom:15}
 };
 
-const REGION_ORDER = ['P','I','B','S','E','O'];
-
-const VIEWS = {
-  all:  {center:[56.4,-3.8], zoom:6},
-  P:    {center:[56.57,-3.65], zoom:10},
-  I:    {center:[57.505,-4.195], zoom:11},
-  E:    {center:[55.953,-3.205], zoom:14},
-};
-
-// ── MAP ──────────────────────────────────────────────────────
-const map = L.map('map', {center:[56.4,-3.8], zoom:6});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+// ── MAP SETUP ─────────────────────────────────────────────────
+var map = L.map('map', {center:[56.4,-3.8], zoom:6});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
   subdomains:'abcd', maxZoom:19
 }).addTo(map);
 
-// Region circles (Scotland only)
-const circles = [
-  L.circle([57.513,-4.225],{radius:10000,color:'#388BD2',fillColor:'#388BD2',fillOpacity:0.06,weight:1.5,dashArray:'5 4'}),
-  L.circle([56.550,-3.650],{radius:32000,color:'#4C994C',fillColor:'#4C994C',fillOpacity:0.06,weight:1.5,dashArray:'5 4'}),
-  L.circle([55.9495,-3.1873],{radius:4000,color:'#c8942a',fillColor:'#c8942a',fillOpacity:0.08,weight:1.5,dashArray:'5 4'}),
-];
-circles.forEach(c => c.addTo(map));
+// Region circles
+L.circle([57.500,-4.228],{radius:8000,color:'#388BD2',fillColor:'#388BD2',fillOpacity:0.06,weight:1.5,dashArray:'5 4'}).addTo(map);
+L.circle([56.550,-3.650],{radius:32000,color:'#4C994C',fillColor:'#4C994C',fillOpacity:0.06,weight:1.5,dashArray:'5 4'}).addTo(map);
+L.circle([55.953,-3.205],{radius:4200,color:'#c8942a',fillColor:'#c8942a',fillOpacity:0.08,weight:1.5,dashArray:'5 4'}).addTo(map);
 
-// ── MARKERS ──────────────────────────────────────────────────
-const markers = {};
-
-function numIcon(id, color) {
+// ── MARKER ICONS ──────────────────────────────────────────────
+function mkIcon(id, color, active) {
+  var s = active ? 32 : 28;
+  var border = active ? '3px solid #fff' : '2px solid rgba(255,255,255,0.65)';
+  var shadow = active ? '0 0 0 3px '+color+',0 2px 10px rgba(0,0,0,0.8)' : '0 1px 6px rgba(0,0,0,0.65)';
   return L.divIcon({
     className:'',
-    html:`<div style="min-width:28px;height:28px;border-radius:14px;padding:0 6px;background:${color};border:2px solid rgba(255,255,255,0.7);box-shadow:0 1px 6px rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:10px;font-weight:bold;color:#fff;white-space:nowrap">${id}</div>`,
-    iconSize:[28,28], iconAnchor:[14,14]
+    html:'<div style="min-width:'+s+'px;height:'+s+'px;border-radius:'+s+'px;padding:0 5px;background:'+color+';border:'+border+';box-shadow:'+shadow+';display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:9.5px;font-weight:bold;color:#fff;white-space:nowrap">'+id+'</div>',
+    iconSize:[s,s], iconAnchor:[s/2,s/2]
   });
 }
 
-function numIconActive(id, color) {
-  return L.divIcon({
-    className:'',
-    html:`<div style="min-width:32px;height:32px;border-radius:16px;padding:0 7px;background:${color};border:3px solid #fff;box-shadow:0 0 0 3px ${color},0 2px 10px rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:10px;font-weight:bold;color:#fff;white-space:nowrap">${id}</div>`,
-    iconSize:[32,32], iconAnchor:[16,16]
-  });
-}
-
-LOCATIONS.forEach(loc => {
-  // E7 and E8 are same coords – offset E7 slightly
-  let lat = loc.lat, lon = loc.lon;
-  if (loc.id === 'E7') { lat += 0.00015; lon -= 0.0003; }
-
-  const m = L.marker([lat, lon], {icon: numIcon(loc.id, C[loc.r])})
+// ── CREATE MARKERS ────────────────────────────────────────────
+var MARKERS = {};
+LOCS.forEach(function(loc) {
+  var m = L.marker([loc.lat, loc.lon], {icon: mkIcon(loc.id, COL[loc.r], false)})
     .addTo(map)
-    .bindPopup(`<b>${loc.id} – ${loc.name}</b><br><span style="font-size:11px;color:#c8b890;font-style:italic">${loc.sub}</span><br><a href="${loc.gm}" target="_blank" style="color:#7aafe0;font-size:10px;border:none">↗ Google Maps</a>`, {className:'custom-popup', maxWidth:260});
-
-  m.on('click', () => activateLoc(loc.id));
-  markers[loc.id] = {marker: m, lat, lon};
+    .bindPopup(
+      '<b>'+loc.id+' \u2013 '+loc.name+'</b><br>'+
+      '<span style="font-size:11px;color:#c8b890;font-style:italic">'+loc.sub+'</span><br>'+
+      '<a href="'+loc.gm+'" target="_blank" style="color:#7aafe0;font-size:10px">&#8599; Google Maps</a>',
+      {className:'lp', maxWidth:250}
+    );
+  m.on('click', function() { activateLoc(loc.id); });
+  MARKERS[loc.id] = m;
 });
 
 // ── PANEL ─────────────────────────────────────────────────────
-let activeId = null;
+var activeId = null;
 
 function buildPanel(filterStr) {
-  const list = document.getElementById('panel-list');
+  var list = document.getElementById('panel-list');
   list.innerHTML = '';
-  const raw = (filterStr||'').trim().replace(':','');
-  // Check if it's a single region letter
-  const isRegion = /^[PIBSEO]$/i.test(raw);
-  const regionFilter = isRegion ? raw.toUpperCase() : null;
-  const textFilter = isRegion ? '' : raw.toLowerCase();
 
-  REGION_ORDER.forEach(function(r) {
-    var locs = LOCATIONS.filter(function(l) {
-      if (regionFilter) return l.r === regionFilter;
-      if (!textFilter) return true;
-      return l.id.toLowerCase().indexOf(textFilter) >= 0 ||
-             l.name.toLowerCase().indexOf(textFilter) >= 0 ||
-             l.sub.toLowerCase().indexOf(textFilter) >= 0;
-    });
-    if (!locs.length) return;
+  var raw = (filterStr||'').trim().replace(':','');
+  var isRegion = /^[PIBSEO]$/i.test(raw);
+  var regionFilter = isRegion ? raw.toUpperCase() : null;
+  var textFilter   = isRegion ? '' : raw.toLowerCase();
+
+  for (var ri = 0; ri < REGION_ORDER.length; ri++) {
+    var r = REGION_ORDER[ri];
+    var locs = [];
+    for (var li = 0; li < LOCS.length; li++) {
+      var l = LOCS[li];
+      if (regionFilter) {
+        // Region button pressed – only show that region
+        if (l.r === regionFilter && l.r === r) locs.push(l);
+      } else if (!textFilter) {
+        // No filter – show each location under its own region only
+        if (l.r === r) locs.push(l);
+      } else {
+        // Text search – show matching locations under their own region
+        if (l.r === r && (
+            l.id.toLowerCase().indexOf(textFilter) >= 0 ||
+            l.name.toLowerCase().indexOf(textFilter) >= 0 ||
+            l.sub.toLowerCase().indexOf(textFilter) >= 0)) {
+          locs.push(l);
+        }
+      }
+    }
+    if (!locs.length) continue;
 
     var grp = document.createElement('div');
-    grp.className = 'region-group';
-    grp.innerHTML = '<div class="rg-header"><div class="rg-dot" style="background:' + C[r] + '"></div>' + REGION_LABELS[r] + '</div>';
+    var hdr = document.createElement('div');
+    hdr.className = 'rg-header';
+    hdr.innerHTML = '<div class="rg-dot" style="background:'+COL[r]+'"></div>'+REGION_LABELS[r];
+    grp.appendChild(hdr);
 
-    locs.forEach(function(loc) {
-      var item = document.createElement('div');
-      item.className = 'loc-item' + (loc.id === activeId ? ' active' : '');
-      item.id = 'pi-' + loc.id;
-      item.innerHTML =
-        '<div class="loc-badge" style="background:' + C[loc.r] + '">' + loc.id + '</div>' +
-        '<div class="loc-info">' +
-          '<div class="loc-name">' + loc.name + '</div>' +
-          '<div class="loc-sub">' + loc.sub + '</div>' +
-          '<a class="loc-gm" href="' + loc.gm + '" target="_blank">&#8599; Google Maps</a>' +
-        '</div>';
-      item.addEventListener('click', function() { activateLoc(loc.id); });
-      grp.appendChild(item);
-    });
+    for (var i = 0; i < locs.length; i++) {
+      (function(loc) {
+        var item = document.createElement('div');
+        item.className = 'loc-item' + (loc.id === activeId ? ' active' : '');
+        item.id = 'pi-'+loc.id;
+        var badge = document.createElement('div');
+        badge.className = 'loc-badge';
+        badge.style.background = COL[loc.r];
+        badge.textContent = loc.id;
+        var info = document.createElement('div');
+        info.className = 'loc-info';
+        var nm = document.createElement('div');
+        nm.className = 'loc-name';
+        nm.textContent = loc.name;
+        var sb = document.createElement('div');
+        sb.className = 'loc-sub';
+        sb.textContent = loc.sub;
+        var gm = document.createElement('a');
+        gm.className = 'loc-gm';
+        gm.href = loc.gm;
+        gm.target = '_blank';
+        gm.textContent = '\u2197 Google Maps';
+        gm.onclick = function(e) { e.stopPropagation(); };
+        info.appendChild(nm);
+        info.appendChild(sb);
+        info.appendChild(gm);
+        item.appendChild(badge);
+        item.appendChild(info);
+        item.addEventListener('click', function() { activateLoc(loc.id); });
+        grp.appendChild(item);
+      })(locs[i]);
+    }
     list.appendChild(grp);
-  });
-}
-
-function filterPanel() {
-  buildPanel(document.getElementById('search').value);
+  }
 }
 
 function activateLoc(id) {
+  // Deactivate previous
   if (activeId) {
-    const old = LOCATIONS.find(l => l.id === activeId);
-    if (old) markers[old.id].marker.setIcon(numIcon(old.id, C[old.r]));
-    const oldItem = document.getElementById('pi-' + activeId);
+    var oldLoc = null;
+    for (var i=0; i<LOCS.length; i++) { if (LOCS[i].id===activeId) { oldLoc=LOCS[i]; break; } }
+    if (oldLoc) MARKERS[activeId].setIcon(mkIcon(activeId, COL[oldLoc.r], false));
+    var oldItem = document.getElementById('pi-'+activeId);
     if (oldItem) oldItem.classList.remove('active');
   }
   activeId = id;
-  const loc = LOCATIONS.find(l => l.id === id);
+  var loc = null;
+  for (var i=0; i<LOCS.length; i++) { if (LOCS[i].id===id) { loc=LOCS[i]; break; } }
   if (!loc) return;
-  markers[id].marker.setIcon(numIconActive(id, C[loc.r]));
-  const {lat, lon} = markers[id];
-  const currentZoom = map.getZoom();
-  const targetZoom = {P:11,I:12,E:15,O:14,B:11,S:10}[loc.r] || 10;
-  map.flyTo([lat, lon], Math.max(currentZoom, targetZoom), {duration:0.8});
-  const item = document.getElementById('pi-' + id);
-  if (item) { item.classList.add('active'); item.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+
+  MARKERS[id].setIcon(mkIcon(id, COL[loc.r], true));
+
+  var zoomMap = {P:11, I:12, E:15, O:14, B:11, S:10};
+  var tz = zoomMap[loc.r] || 10;
+  map.flyTo([loc.lat, loc.lon], Math.max(map.getZoom(), tz), {duration:0.8});
+
+  var item = document.getElementById('pi-'+id);
+  if (item) {
+    item.classList.add('active');
+    item.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
 }
 
 function flyTo(region) {
-  document.querySelectorAll('.rbtn').forEach(function(b){ b.classList.remove('active'); });
-  var btn = document.querySelector('.rbtn.' + (region === 'all' ? 'all' : region));
-  if (btn) btn.classList.add('active');
+  var btns = document.querySelectorAll('.rbtn');
+  for (var i=0; i<btns.length; i++) btns[i].classList.remove('active');
+  var sel = document.querySelector('.rbtn.'+(region==='all'?'all':region));
+  if (sel) sel.classList.add('active');
+
   if (region === 'all') {
     map.flyToBounds([[55.35,-5.0],[57.80,-2.5]], {padding:[30,30], duration:1});
+    document.getElementById('search').value = '';
+    buildPanel('');
   } else if (VIEWS[region]) {
-    var v = VIEWS[region];
-    map.flyTo(v.center, v.zoom, {duration:1});
+    map.flyTo(VIEWS[region].center, VIEWS[region].zoom, {duration:1});
+    document.getElementById('search').value = region;
+    buildPanel(region);
   }
-  document.getElementById('search').value = region === 'all' ? '' : region;
-  buildPanel(region === 'all' ? '' : region);
 }
 
-function checkHash() {
-  var params = new URLSearchParams(window.location.search);
-  var r = params.get('region');
-  if (r && VIEWS[r]) flyTo(r);
-  else buildPanel('');
+// URL param: ?region=E etc.
+var params = new URLSearchParams(window.location.search);
+var initRegion = params.get('region');
+if (initRegion && VIEWS[initRegion]) {
+  flyTo(initRegion);
+} else {
+  buildPanel('');
 }
-
-window.addEventListener('load', checkHash);
-buildPanel('');
 </script>
-<style>
-:root {
-  --ink:#2a1f0e; --parchment:#f5edd8; --parchment2:#ede0c4;
-  --brown:#7a4a18; --rule:#c8a060; --grey:#888070;
-  --P:#4C994C; --I:#388BD2; --E:#c8942a; --B:#b06040; --S:#9060a0; --O:#c84a3a; 
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html,body{height:100%;margin:0;padding:0;}body{font-family:Georgia,'Times New Roman',serif;background:var(--ink);display:flex;flex-direction:column;height:100vh;overflow:hidden;}
-#header{background:var(--ink);padding:10px 20px;border-bottom:2px solid var(--rule);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
-#header h1{font-size:15px;color:var(--parchment);letter-spacing:0.05em;font-weight:normal;}
-#region-btns{display:flex;gap:6px;flex-wrap:wrap;}
-.rbtn{padding:5px 12px;border:1px solid;border-radius:3px;font-family:Georgia,serif;font-size:11px;cursor:pointer;letter-spacing:0.05em;background:transparent;transition:all 0.2s;}
-.rbtn.P{color:var(--P);border-color:var(--P);} .rbtn.P:hover,.rbtn.P.active{background:var(--P);color:#fff;}
-.rbtn.I{color:var(--I);border-color:var(--I);} .rbtn.I:hover,.rbtn.I.active{background:var(--I);color:#fff;}
-.rbtn.E{color:var(--E);border-color:var(--E);} .rbtn.E:hover,.rbtn.E.active{background:var(--E);color:#fff;}
-.rbtn.all{color:var(--parchment2);border-color:var(--rule);} .rbtn.all:hover,.rbtn.all.active{background:var(--rule);color:var(--ink);}
-#main{display:flex;flex:1;overflow:hidden;}
-#map{flex:1;}
-#panel{width:300px;flex-shrink:0;background:#1e1610;border-left:1px solid #3a2e1a;overflow-y:auto;display:flex;flex-direction:column;}
-#panel-filter{padding:10px 14px;border-bottom:1px solid #3a2e1a;flex-shrink:0;}
-#panel-filter input{width:100%;background:#2a2018;border:1px solid #4a3a20;border-radius:3px;padding:6px 10px;color:var(--parchment2);font-family:Georgia,serif;font-size:12px;outline:none;}
-#panel-filter input::placeholder{color:#6a5a40;}
-#panel-list{flex:1;overflow-y:auto;padding:8px 0;}
-.region-group{margin-bottom:4px;}
-.rg-header{padding:6px 14px 4px;font-family:Georgia,serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--rule);border-bottom:1px solid #3a2e1a;display:flex;align-items:center;gap:6px;}
-.rg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.loc-item{display:flex;gap:8px;padding:7px 14px;cursor:pointer;transition:background 0.15s;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.04);}
-.loc-item:hover{background:rgba(200,160,60,0.08);}
-.loc-item.active{background:rgba(200,160,60,0.15);}
-.loc-badge{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:bold;color:#fff;border:1.5px solid rgba(255,255,255,0.3);margin-top:1px;}
-.loc-info{flex:1;}
-.loc-name{font-size:12px;color:#e8d8b8;font-weight:bold;line-height:1.3;}
-.loc-sub{font-size:10.5px;color:#8a7a5a;line-height:1.4;margin-top:2px;}
-.loc-gm{font-size:10px;color:#6a9ad4;text-decoration:none;display:inline-block;margin-top:3px;border:none;}
-.loc-gm:hover{color:#aad4ff;}
-/* Leaflet overrides */
-.leaflet-control-attribution{font-size:9px!important;background:rgba(26,20,10,0.8)!important;color:#a89060!important;}
-.leaflet-control-attribution a{color:#c8a060!important;}
-.leaflet-control-zoom a{background:#2a2018!important;color:#d4c4a8!important;border-color:#5a4a30!important;}
-.custom-popup .leaflet-popup-content-wrapper{background:#2a2018;border:1px solid #5a4a30;border-radius:5px;color:#f0e8d8;box-shadow:0 4px 20px rgba(0,0,0,0.7);max-width:260px;}
-.custom-popup .leaflet-popup-tip{background:#2a2018;}
-.custom-popup .leaflet-popup-content{margin:10px 14px;font-size:12px;line-height:1.6;}
-.custom-popup .leaflet-popup-content b{color:#d4a850;font-size:12px;display:block;margin-bottom:3px;}
-.custom-popup .leaflet-popup-close-button{color:#a89070!important;}
-</style
 </body>
 </html>
